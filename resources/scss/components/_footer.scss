@@ -84,24 +84,12 @@
             @apply inline-flex w-fit items-center gap-8 text-ps font-semibold text-muted transition-colors hover:text-paper;
         }
 
+        // The logo spans the panel's width; the negative margin pushes its lower part past the
+        // clipped bottom edge, and the mask fades it out on the way.
         &-wordmark {
-            @apply pointer-events-none mt-32 flex select-none justify-between whitespace-nowrap px-12 font-bold md:px-16;
-            font-size: 26vw;
-            line-height: .74;
-            letter-spacing: -.05em;
-
-            // Gradient per letter so each one fades out towards the bottom edge. The gradient only
-            // paints inside each span's box, so the box gets room on every side (cancelled by
-            // negative margins): the tight line-height and letter-spacing make glyphs bigger than it.
-            span {
-                @apply inline-block;
-                padding: .12em .1em .08em;
-                margin: -.12em -.1em -.08em;
-                background: linear-gradient(to bottom, rgba(236, 238, 242, .16), rgba(236, 238, 242, 0) 85%);
-                -webkit-background-clip: text;
-                background-clip: text;
-                color: transparent;
-            }
+            @apply pointer-events-none mt-32 block h-auto w-full select-none px-12 opacity-[.16] md:px-16;
+            margin-bottom: -6%;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
         }
     }
 }

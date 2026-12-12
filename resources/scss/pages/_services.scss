@@ -13,9 +13,177 @@
         }
     }
 
-    // ─── Packages ─────────────────────────────────────────────────────────────────
+    // ─── Introduction ─────────────────────────────────────────────────────────────
+
+    .services-intro {
+        @apply pt-96 md:pt-144;
+
+        &-text {
+            @apply max-w-[60ch] text-[20px] font-medium leading-relaxed text-paper md:text-[26px];
+        }
+    }
+
+    // ─── Section heading with a lead next to it (models, catalogue) ───────────────
+
+    .services-head {
+        @apply mb-40 grid gap-16 md:mb-56 lg:grid-cols-12 lg:items-end lg:gap-32;
+
+        .section-heading {
+            @apply lg:col-span-7;
+        }
+
+        &-lead {
+            @apply max-w-[48ch] text-p text-muted md:text-pm lg:col-span-5;
+        }
+    }
+
+    // ─── Collaboration models ─────────────────────────────────────────────────────
 
     .services-packages {
-        @apply pb-40 pt-96 md:pt-144;
+        @apply pt-96 md:pt-144;
+    }
+
+    // ─── Service catalogue ────────────────────────────────────────────────────────
+
+    .services-catalogue {
+        @apply scroll-mt-[96px] pt-96 md:pt-144;
+    }
+
+    .service-grid {
+        @apply grid gap-16 sm:grid-cols-2 md:gap-20 lg:grid-cols-3;
+    }
+
+    // A service with its own page is linked from its name; the link covers the whole card.
+    .service-card {
+        @apply relative flex flex-col rounded-[24px] border border-white/10 bg-surface p-24 transition-colors md:p-28;
+
+        &:has(.service-card-link:hover),
+        &:has(.service-card-link:focus-visible) {
+            @apply border-primary/50;
+        }
+
+        &-number {
+            @apply text-ps font-semibold text-primary;
+        }
+
+        &-name {
+            @apply mt-16 text-[20px] font-bold leading-snug md:text-[22px];
+        }
+
+        &-link {
+            @apply flex items-start justify-between gap-12;
+
+            &::after {
+                @apply absolute inset-0 rounded-[inherit] content-[''];
+            }
+
+            i {
+                @apply mt-4 shrink-0 text-[20px] text-primary;
+            }
+        }
+
+        &-text {
+            @apply mt-12 text-ps leading-relaxed text-muted md:text-p;
+        }
+    }
+
+    // ─── Full-service engagement ──────────────────────────────────────────────────
+
+    .services-premium {
+        @apply pt-96 md:pt-144;
+
+        &-panel {
+            @apply grid gap-40 rounded-card border border-primary/40 bg-surface p-28 md:p-56 lg:grid-cols-12 lg:gap-56;
+            background-image: radial-gradient(80% 320px at 0 0, theme('colors.primary / 18%'), transparent);
+        }
+
+        &-text {
+            @apply lg:col-span-7;
+
+            // The Russian label is too long for one line on small phones.
+            .btn {
+                @apply whitespace-normal text-center;
+            }
+        }
+
+        &-tagline {
+            @apply mt-20 text-[20px] font-semibold leading-snug text-primaryLight md:text-[24px];
+        }
+
+        &-body {
+            @apply mt-20 text-p text-paper/85 md:text-pm;
+        }
+
+        &-note {
+            @apply mt-16 text-ps text-muted;
+        }
+
+        &-components {
+            @apply lg:col-span-5;
+        }
+
+        &-label {
+            @apply text-p font-semibold text-paper/90;
+        }
+
+        &-list {
+            @apply mt-16 flex flex-wrap gap-8;
+
+            li {
+                @apply rounded-pill border border-white/15 px-14 py-8 text-ps text-paper/85;
+            }
+        }
+    }
+
+    // ─── How we work ──────────────────────────────────────────────────────────────
+
+    .services-process {
+        @apply pt-96 md:pt-144;
+    }
+
+    // ─── Service page (views/service.blade.php) ───────────────────────────────────
+
+    .service-page-body {
+        @apply pb-40;
+    }
+
+    .service-page-grid {
+        @apply grid gap-48 lg:grid-cols-12 lg:gap-32;
+    }
+
+    .service-page-aside {
+        @apply lg:col-span-4 lg:col-start-9;
+    }
+
+    .service-page-card {
+        @apply flex flex-col gap-16 rounded-card border border-white/10 bg-surface p-24 md:p-28 lg:sticky lg:top-[120px];
+
+        &-title {
+            @apply text-[20px] font-bold;
+        }
+
+        &-text {
+            @apply text-p text-muted;
+        }
+
+        &-link {
+            @apply text-center text-ps text-muted underline-offset-4 transition-colors hover:text-paper hover:underline;
+        }
+    }
+
+    .service-page-others {
+        @apply pt-56 md:pt-80;
+
+        &-title {
+            @apply text-[24px] font-bold md:text-[32px];
+        }
+
+        &-list {
+            @apply mt-24 flex flex-wrap gap-8;
+        }
+
+        &-link {
+            @apply inline-flex items-center gap-8 rounded-btn border border-line px-16 py-10 text-ps font-semibold text-paper/80 transition-colors hover:border-muted hover:text-paper;
+        }
     }
 }

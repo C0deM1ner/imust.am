@@ -2,8 +2,10 @@
 
 namespace App\Nova\Templates;
 
+use App\Models\Tag;
 use App\Nova\Traits\HasMetaFields;
 use Exception;
+use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Http\Requests\NovaRequest;
@@ -17,17 +19,13 @@ class HomePage extends Template
     use HasMetaFields;
 
     protected $jsonAttributes = [
-        'hero_image',
         'team_roles',
+        'faq_items',
         'studio_image',
         'meta_image',
     ];
 
-    /**
-     * Get the fields displayed by the resource.
-     *
-     * @throws Exception
-     */
+    /** @throws Exception */
     public function fields(NovaRequest $request): array
     {
         return [
@@ -37,16 +35,12 @@ class HomePage extends Template
                         ->translatable()
                         ->rules('required'),
 
-                    FileManager::make('Background Image', 'hero_image')
-                        ->nullable()
-                        ->hideFromIndex(),
-
-                    Text::make('Image Description', 'hero_image_alt')
+                    Textarea::make('Lead', 'hero_lead')
                         ->translatable()
-                        ->help('Describes the photo for screen readers and search engines.'),
+                        ->help('One or two sentences under the headline.'),
                 ]),
 
-                Tab::make('TEAM SECTION', [
+                Tab::make('DISCIPLINES SECTION', [
                     Text::make('Title', 'team_title')
                         ->translatable()
                         ->rules('required'),
@@ -54,33 +48,32 @@ class HomePage extends Template
                     Textarea::make('Lead', 'team_lead')
                         ->translatable(),
 
-                    Flexible::make('Roles', 'team_roles')
-                        ->addLayout('Role', 'role', [
+                    Flexible::make('Disciplines', 'team_roles')
+                        ->addLayout('Discipline', 'role', [
+                            Select::make('Discipline', 'discipline')
+                                ->options(Tag::DISCIPLINES)
+                                ->rules('required')
+                                ->help('The services listed under it are the ones with this discipline in the Service Catalogue.'),
+
                             Text::make('Title', 'title')
                                 ->translatable()
                                 ->rules('required'),
 
                             Text::make('Text', 'text')
                                 ->translatable(),
-
-                            FileManager::make('Image', 'image')
-                                ->nullable(),
-
-                            Text::make('Image Description', 'image_alt')
-                                ->translatable(),
                         ])
                         ->limit(3)
                         ->fullWidth()
-                        ->button('Add Role'),
+                        ->button('Add Discipline'),
                 ]),
 
-                Tab::make('PACKAGES SECTION', [
+                Tab::make('COLLABORATION MODELS', [
                     Text::make('Title', 'packages_title')
                         ->translatable()
-                        ->help('The package cards themselves are edited on the Services page.'),
+                        ->help('The Start, Grow and Maintain cards themselves are edited on the Services page.'),
                 ]),
 
-                Tab::make('STUDIO SECTION', [
+                Tab::make('I MUST TALKS SECTION', [
                     Text::make('Title', 'studio_title')
                         ->translatable(),
 
@@ -93,6 +86,30 @@ class HomePage extends Template
 
                     Text::make('Image Description', 'studio_image_alt')
                         ->translatable(),
+                ]),
+
+                Tab::make('BLOG SECTION', [
+                    Text::make('Title', 'blog_title')
+                        ->translatable()
+                        ->help('The three newest published articles are shown below it.'),
+                ]),
+
+                Tab::make('FAQ', [
+                    Text::make('Title', 'faq_title')
+                        ->translatable(),
+
+                    Flexible::make('Questions', 'faq_items')
+                        ->addLayout('Question', 'question', [
+                            Text::make('Question', 'question')
+                                ->translatable()
+                                ->rules('required'),
+
+                            Textarea::make('Answer', 'answer')
+                                ->translatable()
+                                ->rules('required'),
+                        ])
+                        ->fullWidth()
+                        ->button('Add Question'),
                 ]),
 
                 Tab::make('CALL TO ACTION', [

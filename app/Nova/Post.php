@@ -58,6 +58,10 @@ class Post extends Resource
             Text::make('Category', 'category')
                 ->translatable(),
 
+            Text::make('Author', 'author')
+                ->translatable()
+                ->hideFromIndex(),
+
             Date::make('Published', 'published_at')
                 ->rules('required')
                 ->default(now())
@@ -72,6 +76,10 @@ class Post extends Resource
 
                     FileManager::make('Cover', 'cover')
                         ->nullable(),
+
+                    Text::make('Cover Description', 'cover_alt')
+                        ->translatable()
+                        ->help('Describes the cover for screen readers and search engines.'),
 
                     Textarea::make('Excerpt', 'excerpt')
                         ->translatable()

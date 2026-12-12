@@ -10,7 +10,6 @@ use App\Nova\Templates\ContactPage;
 use App\Nova\Templates\HomePage;
 use App\Nova\Templates\ListingPage;
 use App\Nova\Templates\ServicesPage;
-use App\Nova\Templates\StudioPage;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Fortify\Features;
@@ -35,7 +34,6 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
         'about-page' => ['ABOUT US', AboutPage::class, 'user-group'],
         'services-page' => ['SERVICES', ServicesPage::class, 'rectangle-stack'],
         'portfolio-page' => ['PORTFOLIO', ListingPage::class, 'photo'],
-        'studio-page' => ['STUDIO', StudioPage::class, 'video-camera'],
         'blog-page' => ['BLOG', ListingPage::class, 'book-open'],
         'contact-page' => ['CONTACT', ContactPage::class, 'envelope'],
     ];
@@ -84,9 +82,13 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                     ->path('/resources/projects')
                     ->icon('briefcase'),
 
-                MenuSection::make('SERVICES (TAGS)')
+                MenuSection::make('SERVICE CATALOGUE')
                     ->path('/resources/tags')
                     ->icon('tag'),
+
+                MenuSection::make('TEAM')
+                    ->path('/resources/team-members')
+                    ->icon('identification'),
 
                 MenuSection::make('FILE MANAGER')
                     ->path('/nova-file-manager')

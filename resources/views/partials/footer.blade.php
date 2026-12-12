@@ -1,5 +1,13 @@
 {{-- $contact comes from App\View\Composers\FooterComposer. --}}
-@php($pages = ['home' => 'home', 'about' => 'about', 'services' => 'services', 'portfolio.index' => 'portfolio', 'expansion' => 'expansion', 'blog.index' => 'blog'])
+@php
+    $pages = [
+        route('home') => __('common.nav.home'),
+        route('about') => __('common.nav.about'),
+        route('services') => __('common.nav.services'),
+        route('portfolio.index') => __('common.nav.portfolio'),
+        route('blog.index') => __('common.nav.blog'),
+    ];
+@endphp
 
 {{-- ─── Footer: rounded panel, giant wordmark bleeding off the bottom edge ─── --}}
 <footer class="site-footer">
@@ -11,12 +19,14 @@
                 {{-- Contact lead --}}
                 <div class="site-footer-contact">
                     <p class="site-footer-tagline">{{ __('common.footer_tagline') }}</p>
-                    <a href="mailto:{{ $contact['email'] }}" class="site-footer-email">
-                        {{ $contact['email'] }}
-                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
-                    </a>
+                    @if ($contact['email'])
+                        <a href="mailto:{{ $contact['email'] }}" class="site-footer-email">
+                            {{ $contact['email'] }}
+                            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    @endif
                     <div class="mt-28">
-                        <a href="{{ route('contact') }}" class="btn btn-primary">{{ __('common.cta_contact') }}</a>
+                        <a href="{{ route('contact') }}" class="btn btn-primary">{{ __('common.cta_discuss') }}</a>
                     </div>
                 </div>
 
@@ -24,8 +34,8 @@
                 <nav class="site-footer-pages" aria-label="{{ __('common.footer_pages') }}">
                     <h2 class="site-footer-title">{{ __('common.footer_pages') }}</h2>
                     <ul class="site-footer-links">
-                        @foreach ($pages as $route => $label)
-                            <li><a href="{{ route($route) }}">{{ __("common.nav.{$label}") }}</a></li>
+                        @foreach ($pages as $url => $label)
+                            <li><a href="{{ $url }}">{{ $label }}</a></li>
                         @endforeach
                         <li><a href="{{ route('contact') }}">{{ __('common.cta_contact') }}</a></li>
                     </ul>
@@ -37,23 +47,27 @@
                     <address class="site-footer-address">
                         <span class="text-paper">{{ $contact['address'] }}</span>
                         <span>{{ implode(', ', $contact['officeLines']) }}</span>
-                        <a href="tel:{{ preg_replace('/\s+/', '', $contact['phone']) }}">{{ $contact['phone'] }}</a>
+                        @if ($contact['phone'])
+                            <a href="tel:{{ tel($contact['phone']) }}">{{ $contact['phone'] }}</a>
+                        @endif
                     </address>
                 </div>
 
-                {{-- Social --}}
-                <div class="site-footer-social">
-                    <h2 class="site-footer-title">{{ __('common.footer_follow') }}</h2>
-                    <ul class="site-footer-socials">
-                        @foreach ($contact['socials'] as $network => $url)
-                            <li>
-                                <a href="{{ $url }}" class="icon-link" aria-label="{{ ucfirst($network) }}">
-                                    <i class="ph ph-{{ $network }}-logo" aria-hidden="true"></i>
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
+                {{-- Social: only the networks with a link set in Nova --}}
+                @if ($contact['socials'])
+                    <div class="site-footer-social">
+                        <h2 class="site-footer-title">{{ __('common.footer_follow') }}</h2>
+                        <ul class="site-footer-socials">
+                            @foreach ($contact['socials'] as $network => $url)
+                                <li>
+                                    <a href="{{ $url }}" class="icon-link" aria-label="{{ ucfirst($network) }}">
+                                        <i class="ph ph-{{ $network }}-logo" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
 
             <div class="site-footer-bottom">
@@ -65,10 +79,6 @@
             </div>
         </div>
 
-        <p class="site-footer-wordmark" aria-hidden="true">
-            @foreach (['I', ' ', 'M', 'U', 'S', 'T'] as $letter)
-                <span>{!! $letter === ' ' ? '&nbsp;' : e($letter) !!}</span>
-            @endforeach
-        </p>
+        <img src="/img/logo-mark.svg" width="1390" height="335" alt="" class="site-footer-wordmark" loading="lazy">
     </div>
 </footer>

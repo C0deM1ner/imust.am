@@ -8,7 +8,8 @@ use Database\Seeders\Concerns\CopiesSeedImages;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeds the portfolio services (tags) and sample projects in hy, ru and en, in display order.
+ * Seeds the portfolio projects in hy, ru and en, in display order, all as drafts: the MVP samples are kept
+ * for reference, and the case studies wait for verified scope, team and media. Run ServiceSeeder first.
  * Existing rows (matched by slug) are left alone, so edits made in Nova are never overwritten.
  */
 class PortfolioSeeder extends Seeder
@@ -17,10 +18,6 @@ class PortfolioSeeder extends Seeder
 
     public function run(): void
     {
-        foreach ($this->tags() as $slug => $name) {
-            Tag::withoutGlobalScopes()->firstOrCreate(['slug' => $slug], ['name' => $name]);
-        }
-
         $tagIds = Tag::withoutGlobalScopes()->pluck('id', 'slug');
 
         foreach ($this->projects() as $slug => $data) {
@@ -33,31 +30,43 @@ class PortfolioSeeder extends Seeder
             $tags = $data['tags'];
             unset($data['tags']);
 
-            $project = Project::create(['slug' => $slug] + $data);
+            $project = Project::create(['slug' => $slug, 'is_active' => false] + $data);
             $project->tags()->sync($tagIds->only($tags)->values());
         }
     }
 
-    protected function tags(): array
-    {
-        return [
-            'website' => ['hy' => 'Կայքեր', 'ru' => 'Сайты', 'en' => 'Websites'],
-            'social' => ['hy' => 'Սոցցանցեր', 'ru' => 'Соцсети', 'en' => 'Social media'],
-            'video' => ['hy' => 'Վիդեո', 'ru' => 'Видео', 'en' => 'Video'],
-            'ads' => ['hy' => 'Գովազդ', 'ru' => 'Реклама', 'en' => 'Ads'],
-            'branding' => ['hy' => 'Բրենդինգ', 'ru' => 'Брендинг', 'en' => 'Branding'],
-        ];
-    }
+    // The MVP sample projects, moved to draft at launch.
+    public const SAMPLES = ['bakery-launch', 'dental-social', 'hotel-video', 'cafe-website', 'auto-ads', 'fashion-brand', 'clinic-website', 'restaurant-reels', 'tour-campaign'];
 
-    // TODO: sample projects. Replace them with real case studies in Nova.
+    // TODO: fill in scope, team, results and media in Nova once they are verified, then publish.
     protected function projects(): array
     {
         return [
+            'avagyan-med' => [
+                'title' => ['hy' => 'Avagyan Med', 'ru' => 'Avagyan Med', 'en' => 'Avagyan Med'],
+                'url' => 'https://avagyanmed.com',
+                'tags' => ['web-development'],
+            ],
+            'finlaw' => [
+                'title' => ['hy' => 'FinLaw', 'ru' => 'FinLaw', 'en' => 'FinLaw'],
+                'url' => 'https://finlaw.am',
+                'tags' => ['web-development'],
+            ],
+            'mary-clinic' => [
+                'title' => ['hy' => 'Mary Clinic', 'ru' => 'Mary Clinic', 'en' => 'Mary Clinic'],
+                'url' => 'https://maryclinic.am/en',
+                'tags' => ['web-development'],
+            ],
+            'moventaravan-lines' => [
+                'title' => ['hy' => 'Moventaravan Lines', 'ru' => 'Moventaravan Lines', 'en' => 'Moventaravan Lines'],
+                'url' => 'https://moventaravanlines.us',
+                'tags' => ['web-development'],
+            ],
             'bakery-launch' => [
                 'title' => ['hy' => 'Լոգոյից մինչև առաջին հաճախորդները', 'ru' => 'От логотипа до первых клиентов', 'en' => 'From logo to first customers'],
                 'client' => ['hy' => 'Ընտանեկան հացատուն', 'ru' => 'Семейная пекарня', 'en' => 'Family bakery'],
                 'year' => 2026,
-                'tags' => ['website', 'social', 'branding'],
+                'tags' => ['web-development', 'social-media-marketing', 'branding-graphic-design'],
                 'cover' => $this->image('portfolio/bakery-launch.webp', 'projects'),
                 'summary' => ['hy' => 'Բրենդ, կայք և սոցցանցերի կարգավորում Facebook-ում, Instagram-ում և Google Business Profile-ում։', 'ru' => 'Бренд, сайт и настройка соцсетей: Facebook, Instagram и Google Business Profile.', 'en' => 'Brand, website and social media setup on Facebook, Instagram and Google Business Profile.'],
                 'challenge' => ['hy' => 'Նոր ընտանեկան հացատանը պետք էր հիշվող անուն և միջոց, որ թաղամասն այն գտնի հենց առաջին օրվանից։', 'ru' => 'Новой семейной пекарне нужно было запоминающееся имя и способ, чтобы район узнал о ней с первого дня.', 'en' => 'A new family bakery needed a name people would remember and a way for the neighborhood to find it from day one.'],
@@ -68,7 +77,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Սոցցանցեր, որոնք լրացնում են գրաֆիկը', 'ru' => 'Соцсети, которые заполняют расписание', 'en' => 'Social media that fills the calendar'],
                 'client' => ['hy' => 'Ատամնաբուժական կլինիկա', 'ru' => 'Стоматологическая клиника', 'en' => 'Dental clinic'],
                 'year' => 2026,
-                'tags' => ['social', 'ads'],
+                'tags' => ['social-media-marketing', 'meta-ads'],
                 'cover' => $this->image('portfolio/dental-social.webp', 'projects'),
                 'summary' => ['hy' => 'Ամսական բովանդակության պլան, «առաջ և հետո» գրառումներ և թիրախավորված գովազդ Facebook-ում ու Instagram-ում։', 'ru' => 'Ежемесячный контент-план, посты «до и после» и таргетированная реклама в Facebook и Instagram.', 'en' => 'A monthly content plan, before and after posts and targeted Facebook and Instagram ads.'],
                 'challenge' => ['hy' => 'Կլինիկան հազվադեպ էր հրապարակումներ անում, և էջերը ոչ աշխատանքի որակն էին ցույց տալիս, ոչ էլ նոր պացիենտներ բերում։', 'ru' => 'Клиника публиковала посты редко, а её страницы не показывали качество работы и не приводили новых пациентов.', 'en' => 'The clinic posted rarely, and its pages neither showed the quality of the work nor brought new patients.'],
@@ -79,7 +88,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Սենյակների տուրեր և ռիլսեր ամեն սեզոնի համար', 'ru' => 'Обзоры номеров и рилсы на каждый сезон', 'en' => 'Room tours and reels for every season'],
                 'client' => ['hy' => 'Բուտիկ հյուրանոց, Դիլիջան', 'ru' => 'Бутик-отель, Дилижан', 'en' => 'Boutique hotel, Dilijan'],
                 'year' => 2026,
-                'tags' => ['video', 'social'],
+                'tags' => ['photo-video-production', 'social-media-marketing'],
                 'cover' => $this->image('portfolio/hotel-video.webp', 'projects'),
                 'summary' => ['hy' => 'Կարճ տեսանյութերի նկարահանում և մոնտաժ Instagram-ի և YouTube-ի համար։', 'ru' => 'Съёмка и монтаж коротких видео для Instagram и YouTube.', 'en' => 'Shooting and editing short videos for Instagram and YouTube.'],
                 'challenge' => ['hy' => 'Հյուրերն ամրագրում էին լուսանկարներով, որոնք ցույց չէին տալիս ո՛չ սենյակները, ո՛չ էլ հյուրանոցի շրջակայքը։', 'ru' => 'Гости бронировали по фотографиям, на которых не было видно ни номеров, ни видов вокруг отеля.', 'en' => 'Guests booked from photos that showed neither the rooms nor the views around the hotel.'],
@@ -90,7 +99,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Եռալեզու կայք՝ օնլայն մենյուով', 'ru' => 'Трёхъязычный сайт с онлайн-меню', 'en' => 'A trilingual website with an online menu'],
                 'client' => ['hy' => 'Սրճարան, Երևան', 'ru' => 'Кофейня, Ереван', 'en' => 'Coffee shop, Yerevan'],
                 'year' => 2025,
-                'tags' => ['website'],
+                'tags' => ['web-development'],
                 'cover' => $this->image('portfolio/cafe-website.webp', 'projects'),
                 'summary' => ['hy' => 'Դիզայն, բովանդակություն երեք լեզվով և հիմնական SEO, որպեսզի զբոսաշրջիկներն ու տեղացիները գտնեն նույն մենյուն։', 'ru' => 'Дизайн, тексты на трёх языках и базовое SEO, чтобы туристы и местные находили одно и то же меню.', 'en' => 'Design, content in three languages and basic SEO, so tourists and locals find the same menu.'],
                 'challenge' => ['hy' => 'Զբոսաշրջիկները չէին կարողանում կարդալ մենյուն, իսկ սրճարանը կայք չուներ, որպեսզի երևար որոնման մեջ։', 'ru' => 'Туристы не могли прочитать меню, а у кофейни не было сайта, чтобы появляться в поиске.', 'en' => 'Tourists could not read the menu, and the coffee shop had no website to show up in search.'],
@@ -101,7 +110,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Google Ads շտապ վերանորոգման համար', 'ru' => 'Google Ads для срочного ремонта', 'en' => 'Google Ads for urgent repairs'],
                 'client' => ['hy' => 'Ավտոսպասարկման կենտրոն', 'ru' => 'Автосервис', 'en' => 'Car service center'],
                 'year' => 2025,
-                'tags' => ['ads'],
+                'tags' => ['meta-ads'],
                 'cover' => $this->image('portfolio/auto-ads.webp', 'projects'),
                 'summary' => ['hy' => 'Որոնողական արշավներ և Google Business Profile, որոնք զանգեր են բերում նույն օրը։', 'ru' => 'Поисковые кампании и Google Business Profile, которые приносят звонки в тот же день.', 'en' => 'Search campaigns and a Google Business Profile that bring calls the same day.'],
                 'challenge' => ['hy' => 'Սպասարկման կենտրոնին պետք էին զանգեր շտապ վերանորոգման կարիք ունեցող վարորդներից, ոչ թե պարզապես այցելություններ էջին։', 'ru' => 'Автосервису нужны были звонки от водителей со срочным ремонтом, а не просто посещения страницы.', 'en' => 'The service center needed calls from drivers with urgent repairs, not just visits to its page.'],
@@ -112,7 +121,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Վիզուալ ինքնություն տեղական բրենդի համար', 'ru' => 'Айдентика для местной марки', 'en' => 'A visual identity for a local label'],
                 'client' => ['hy' => 'Հագուստի բրենդ', 'ru' => 'Бренд одежды', 'en' => 'Clothing brand'],
                 'year' => 2025,
-                'tags' => ['branding', 'social'],
+                'tags' => ['branding-graphic-design', 'social-media-marketing'],
                 'cover' => $this->image('portfolio/fashion-brand.webp', 'projects'),
                 'summary' => ['hy' => 'Լոգո, գույներ և վիզուալ ոճ կայքի, սոցցանցերի և փաթեթավորման համար։', 'ru' => 'Логотип, цвета и визуальный стиль для сайта, соцсетей и упаковки.', 'en' => 'Logo, colors and a visual style for the website, social media and packaging.'],
                 'challenge' => ['hy' => 'Բրենդը լավ էր վաճառվում տոնավաճառներում, բայց ամեն էջում, գրառման և փաթեթի վրա տարբեր տեսք ուներ։', 'ru' => 'Марка хорошо продавалась на маркетах, но на каждой странице, в каждом посте и на каждой упаковке выглядела по-разному.', 'en' => 'The label sold well at markets but looked different on every page, post and package.'],
@@ -123,7 +132,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Կայք՝ բժիշկների էջերով', 'ru' => 'Сайт с профилями врачей', 'en' => 'A website with doctor profiles'],
                 'client' => ['hy' => 'Բժշկական կենտրոն', 'ru' => 'Медицинский центр', 'en' => 'Medical center'],
                 'year' => 2025,
-                'tags' => ['website'],
+                'tags' => ['web-development'],
                 'cover' => $this->image('portfolio/clinic-website.webp', 'projects'),
                 'summary' => ['hy' => 'Հստակ կառուցվածք, բժիշկների էջեր և ընդունելության հայտեր երեք լեզվով։', 'ru' => 'Понятная структура, страницы врачей и заявки на приём на трёх языках.', 'en' => 'A clear structure, doctor pages and appointment requests in three languages.'],
                 'challenge' => ['hy' => 'Պացիենտները զանգում էին հարցնելու, թե որ բժշկին դիմեն, քանի որ հին կայքը չէր բացատրում ծառայությունները։', 'ru' => 'Пациенты звонили, чтобы спросить, к какому врачу идти, потому что старый сайт не объяснял услуги.', 'en' => 'Patients called to ask which doctor to see, because the old website did not explain the services.'],
@@ -134,7 +143,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Ռիլսեր՝ նկարահանված մեր ստուդիայում', 'ru' => 'Рилсы, снятые в нашей студии', 'en' => 'Reels shot in our studio'],
                 'client' => ['hy' => 'Ռեստորան', 'ru' => 'Ресторан', 'en' => 'Restaurant'],
                 'year' => 2024,
-                'tags' => ['video'],
+                'tags' => ['photo-video-production'],
                 'cover' => $this->image('portfolio/restaurant-reels.webp', 'projects'),
                 'summary' => ['hy' => 'Սննդի մասին բովանդակություն՝ նկարահանված I MUST ստուդիայում, մեր լուսավորությամբ և մոնտաժով։', 'ru' => 'Фуд-контент, снятый в студии I MUST, с нашим светом и монтажом.', 'en' => 'Food content filmed in the I MUST studio, with our own lighting and editing.'],
                 'challenge' => ['hy' => 'Ռեստորանը ցանկանում էր պրոֆեսիոնալ տեսքով սննդի տեսանյութեր՝ առանց նկարահանման համար խոհանոցը փակելու։', 'ru' => 'Ресторан хотел профессиональные видео с едой, не закрывая кухню ради съёмки.', 'en' => 'The restaurant wanted professional food videos without closing the kitchen for a shoot.'],
@@ -145,7 +154,7 @@ class PortfolioSeeder extends Seeder
                 'title' => ['hy' => 'Արշավ սեզոնի մեկնարկի համար', 'ru' => 'Кампания к старту сезона', 'en' => 'A campaign for the start of the season'],
                 'client' => ['hy' => 'Տուրիստական գործակալություն', 'ru' => 'Туристическое агентство', 'en' => 'Travel agency'],
                 'year' => 2024,
-                'tags' => ['ads', 'video'],
+                'tags' => ['meta-ads', 'photo-video-production'],
                 'cover' => $this->image('portfolio/tour-campaign.webp', 'projects'),
                 'summary' => ['hy' => 'Վիդեոգովազդ և Google Ads ամառային տուրերի համար՝ ամսական Google Analytics հաշվետվություններով։', 'ru' => 'Видеореклама и Google Ads для летних туров с ежемесячными отчётами Google Analytics.', 'en' => 'Video ads and Google Ads for summer tours, with monthly Google Analytics reports.'],
                 'challenge' => ['hy' => 'Գործակալությանը պետք էր վաճառել ամառային տուրերը սեզոնի սկզբի ամրագրումների կարճ ժամանակահատվածում։', 'ru' => 'Агентству нужно было продать летние туры за короткое окно бронирования в начале сезона.', 'en' => 'The agency had to sell summer tours in the short booking window at the start of the season.'],

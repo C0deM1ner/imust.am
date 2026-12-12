@@ -15,6 +15,7 @@ class ContactRequest extends Model
         'email',
         'phone',
         'package',
+        'budget',
         'message',
         'locale',
         'ip',

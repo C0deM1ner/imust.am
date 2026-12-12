@@ -10,6 +10,10 @@
         @apply pb-96 md:pb-144;
     }
 
+    .portfolio-empty {
+        @apply max-w-[48ch] text-pm-mobile text-muted md:text-pm;
+    }
+
     .portfolio-filter {
         @apply flex flex-wrap gap-8 pb-40 md:pb-56;
     }

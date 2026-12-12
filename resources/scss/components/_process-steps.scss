@@ -1,0 +1,22 @@
+@layer components {
+    // Numbered work steps shared by home and services (views/partials/process-steps.blade.php).
+    .process-steps {
+        @apply mt-40 grid gap-16 sm:grid-cols-2 md:mt-56 md:gap-20 lg:grid-cols-4;
+    }
+
+    .process-step {
+        @apply border-t border-white/15 pt-24;
+
+        &-number {
+            @apply text-[40px] font-bold leading-none text-primary md:text-[56px];
+        }
+
+        &-title {
+            @apply mt-20 text-[20px] font-bold leading-snug;
+        }
+
+        &-text {
+            @apply mt-8 text-p text-muted;
+        }
+    }
+}

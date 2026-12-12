@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BlockIndexingUntilLaunch;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             SetLocale::class,
             RedirectLocale::class,
             SubstituteBindings::class,
+            BlockIndexingUntilLaunch::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

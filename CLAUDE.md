@@ -102,8 +102,8 @@ resources/scss/
 ├── base/                  // _globals, _typo, _keyframes, _no_scroll, _reveal
 ├── components/            // _buttons, _glass, _header, _mobile-menu, _language-switcher, _footer,
 │                          // _cta-band, _forms, _cinema-media, _page-hero, _page-intro, _section, _photo-card,
-│                          // _package-card, _wordmarks, _gallery
-└── pages/                 // _home, _about, _services, _portfolio, _expansion, _contact, _blog
+│                          // _package-card, _horizon, _wordmarks, _gallery
+└── pages/                 // _home, _about, _services, _portfolio, _contact, _blog
 ```
 
 - One block per partial. A shared partial (`partials/header.blade.php`, `partials/package-cards.blade.php`) gets a matching `components/_*.scss`. Page-only sections go in `pages/_<page>.scss`.
@@ -133,7 +133,7 @@ resources/scss/
 
 ## JavaScript
 
-- `resources/js/app.js` only imports and calls init functions. Each feature is a module in `resources/js/components/<name>.js` (`mobileMenu.js`, `header.js`, `reveal.js`, `gallery.js`, `copyLink.js`, `languageMenu.js`, `contactForm.js`, `portfolioFilter.js`, plus the `disableScroll.js` helper) or `resources/js/pages/<page>.js`, exporting a default function that returns early when its `data-*` hook is missing from the page. Keep `mobileMenu()` first in `app.js`.
+- `resources/js/app.js` only imports and calls init functions. Each feature is a module in `resources/js/components/<name>.js` (`mobileMenu.js`, `header.js`, `reveal.js`, `gallery.js`, `copyLink.js`, `languageMenu.js`, `contactForm.js`, `portfolioFilter.js`, `horizon.js`, `cardGlow.js`, plus the `disableScroll.js` helper) or `resources/js/pages/<page>.js`, exporting a default function that returns early when its `data-*` hook is missing from the page. Keep `mobileMenu()` first in `app.js`.
 - Plain JS, no jQuery. Respect `prefers-reduced-motion`.
 
 ## Design rules that stay

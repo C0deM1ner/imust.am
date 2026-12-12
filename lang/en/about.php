@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'founders' => [
-        'view_portfolio' => 'View portfolio',
+    'why' => [
+        'cta_team' => 'Meet our team',
     ],
 
     'projects' => [

@@ -4,12 +4,14 @@ namespace App\Support;
 
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\Tag;
 use Spatie\SchemaOrg\BlogPosting;
 use Spatie\SchemaOrg\BreadcrumbList;
 use Spatie\SchemaOrg\CreativeWork;
 use Spatie\SchemaOrg\Graph;
 use Spatie\SchemaOrg\ProfessionalService;
 use Spatie\SchemaOrg\Schema;
+use Spatie\SchemaOrg\Service;
 use Spatie\SchemaOrg\Type;
 use Spatie\SchemaOrg\WebSite;
 
@@ -29,7 +31,6 @@ class StructuredData
 
     public static function organization(): ProfessionalService
     {
-        // Placeholder links ("#") from config/app.php stay out until real ones are set in Nova.
         $socials = collect(config('app.contact.socials'))
             ->map(fn ($url, $network) => setting($network, $url))
             ->filter(fn ($url) => filter_var($url, FILTER_VALIDATE_URL))
@@ -44,9 +45,10 @@ class StructuredData
             ->url(url('/'))
             ->image(asset('img/share.jpg'))
             ->email(setting('email', config('app.contact.email')))
-            ->telephone(setting('phone_number', config('app.contact.phone')))
+            ->telephone(tel(setting('phone_number', config('app.contact.phone'))))
             ->address(Schema::postalAddress()
                 ->streetAddress(setting('address', __('common.address')))
+                ->addressLocality(__('common.city'))
                 ->addressCountry('AM'))
             ->areaServed(Schema::country()->name('Armenia'))
             ->if($socials, fn (ProfessionalService $agency) => $agency->sameAs($socials));
@@ -94,6 +96,20 @@ class StructuredData
             ->keywords($project->tags->pluck('name')->implode(', '))
             ->inLanguage(app()->getLocale())
             ->creator(self::agency());
+    }
+
+    public static function service(Tag $service): Service
+    {
+        $url = route('services.show', $service);
+
+        return Schema::service()
+            ->identifier($url.'#service')
+            ->name($service->name)
+            ->description($service->summary)
+            ->url($url)
+            ->serviceType($service->getTranslation('name', 'en', false))
+            ->areaServed(Schema::country()->name('Armenia'))
+            ->provider(self::agency());
     }
 
     // [label => url], from the home page down to the current one.

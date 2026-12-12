@@ -1,26 +1,23 @@
 @php
+    // [url, label, active]. Team is a section of the about page, so it is never marked as the current page.
+    $current = Route::currentBaseName();
     $navLinks = [
-        'home' => __('common.nav.home'),
-        'about' => __('common.nav.about'),
-        'services' => __('common.nav.services'),
-        'portfolio.index' => __('common.nav.portfolio'),
-        'expansion' => __('common.nav.expansion'),
-        'blog.index' => __('common.nav.blog'),
+        [route('home'), __('common.nav.home'), $current === 'home'],
+        [route('about'), __('common.nav.about'), $current === 'about'],
+        [route('services'), __('common.nav.services'), Str::is('services*', $current)],
+        [route('portfolio.index'), __('common.nav.portfolio'), Str::is('portfolio.*', $current)],
+        [route('blog.index'), __('common.nav.blog'), Str::is('blog.*', $current)],
     ];
 @endphp
 
 {{-- ─── Header: transparent over the page top, glass once the page scrolls ─── --}}
 <header data-header class="site-header">
     <div class="site-header-bar">
-        <a href="{{ route('home') }}" class="site-logo" aria-label="{{ __('common.home_label') }}">
-            <span class="site-logo-mark">IM</span>
-            <span class="site-logo-text">I&nbsp;MUST</span>
-        </a>
+        <x-logo />
 
         <nav class="site-nav" aria-label="Main">
-            @foreach ($navLinks as $route => $label)
-                <a href="{{ route($route) }}" class="site-nav-link"
-                   @if (Str::is(str_replace('.index', '.*', $route), Route::currentBaseName())) aria-current="page" @endif>{{ $label }}</a>
+            @foreach ($navLinks as [$url, $label, $active])
+                <a href="{{ $url }}" class="site-nav-link" @if ($active) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
         </nav>
 
@@ -40,10 +37,7 @@
 <div id="mobile-menu" data-menu role="dialog" aria-modal="true" aria-label="{{ __('common.toggle_menu') }}" class="mobile-menu">
     <div class="mobile-menu-top">
         <div class="mobile-menu-bar">
-            <a href="{{ route('home') }}" class="site-logo" aria-label="{{ __('common.home_label') }}">
-                <span class="site-logo-mark">IM</span>
-                <span class="site-logo-text">I&nbsp;MUST</span>
-            </a>
+            <x-logo />
             <button type="button" data-menu-close class="mobile-menu-close">
                 <span class="sr-only">{{ __('common.close_menu') }}</span>
                 <i class="ph ph-x" aria-hidden="true"></i>
@@ -52,9 +46,8 @@
     </div>
 
     <nav class="mobile-menu-nav" aria-label="Mobile">
-        @foreach ($navLinks as $route => $label)
-            <a href="{{ route($route) }}" class="mobile-menu-link" style="--i:{{ $loop->index }}"
-               @if (Str::is(str_replace('.index', '.*', $route), Route::currentBaseName())) aria-current="page" @endif>
+        @foreach ($navLinks as [$url, $label, $active])
+            <a href="{{ $url }}" class="mobile-menu-link" style="--i:{{ $loop->index }}" @if ($active) aria-current="page" @endif>
                 <span>{{ $label }}</span>
                 <i class="ph ph-arrow-right" aria-hidden="true"></i>
             </a>

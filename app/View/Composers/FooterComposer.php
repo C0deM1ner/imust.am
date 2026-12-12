@@ -14,7 +14,7 @@ class FooterComposer
             'phone' => setting('phone_number', config('app.contact.phone')),
             'address' => setting('address', __('common.address')),
             'officeLines' => lines(page('contact-page')->office_lines),
-            'socials' => collect(config('app.contact.socials'))->map(fn ($url, $network) => setting($network, $url))->all(),
+            'socials' => collect(config('app.contact.socials'))->map(fn ($url, $network) => setting($network, $url))->filter()->all(),
         ]);
     }
 }

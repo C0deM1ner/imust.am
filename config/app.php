@@ -90,21 +90,33 @@ return [
     |--------------------------------------------------------------------------
     |
     | Shown in the footer and on the contact page until the matching fields are
-    | filled in on the Nova settings page (see the setting() helper).
-    | TODO: replace the placeholder phone number and social URLs with real ones.
+    | filled in on the Nova settings page (see the setting() helper). A social
+    | network stays hidden until its link is set in Nova.
     |
     */
 
     'contact' => [
         'email' => 'hello@imust.am',
-        'phone' => '+374 00 000 000',
+        'phone' => '033 322362',
         'socials' => [
-            'instagram' => '#',
-            'facebook' => '#',
-            'linkedin' => '#',
-            'youtube' => '#',
+            'instagram' => null,
+            'facebook' => null,
+            'linkedin' => null,
+            'youtube' => null,
         ],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Search Engine Indexing
+    |--------------------------------------------------------------------------
+    |
+    | Off by default, so staging is never indexed: every page is sent with
+    | "X-Robots-Tag: noindex". Set APP_INDEXABLE=true on production at launch.
+    |
+    */
+
+    'indexable' => (bool) env('APP_INDEXABLE', false),
 
     /*
     |--------------------------------------------------------------------------

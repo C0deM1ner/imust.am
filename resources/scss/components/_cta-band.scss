@@ -4,7 +4,7 @@
         @apply py-80 md:py-120;
 
         &-panel {
-            @apply relative overflow-hidden rounded-card bg-primary px-28 py-48 text-ink md:px-64 md:py-72;
+            @apply relative overflow-hidden rounded-card bg-primary bg-gradient-to-br from-primary to-primaryLight px-28 py-48 text-ink md:px-64 md:py-72;
         }
 
         &-grid {

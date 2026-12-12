@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
 @php
-    $packages = App\Nova\Templates\ServicesPage::PACKAGES;
+    $interests = [];
+    foreach (App\Http\Requests\StoreContactRequest::PACKAGES as $value) {
+        $interests[$value] = App\Nova\Templates\ServicesPage::PACKAGES[$value] ?? __("contact.form.interest.{$value}");
+    }
     $lineIcons = ['ph-stairs', 'ph-door-open', 'ph-tree'];
 @endphp
 
@@ -37,14 +40,18 @@
                     </div>
 
                     <dl class="contact-details">
-                        <div>
-                            <dt>{{ __('contact.office.email') }}</dt>
-                            <dd><a href="mailto:{{ $email }}">{{ $email }}</a></dd>
-                        </div>
-                        <div>
-                            <dt>{{ __('contact.office.phone') }}</dt>
-                            <dd><a href="tel:{{ preg_replace('/\s+/', '', $phone) }}">{{ $phone }}</a></dd>
-                        </div>
+                        @if ($email)
+                            <div>
+                                <dt>{{ __('contact.office.email') }}</dt>
+                                <dd><a href="mailto:{{ $email }}">{{ $email }}</a></dd>
+                            </div>
+                        @endif
+                        @if ($phone)
+                            <div>
+                                <dt>{{ __('contact.office.phone') }}</dt>
+                                <dd><a href="tel:{{ tel($phone) }}">{{ $phone }}</a></dd>
+                            </div>
+                        @endif
                         <a href="{{ $mapUrl }}" target="_blank" rel="noopener" class="contact-map-link">
                             <i class="ph ph-map-pin" aria-hidden="true"></i>
                             {{ __('contact.office.map') }}
@@ -55,7 +62,7 @@
             </div>
         </div>
 
-        {{-- Form panel. UI only: validation runs in components/contactForm.js; there is no backend endpoint yet. --}}
+        {{-- Form panel. contactForm.js sends it with fetch; without JS it posts normally. --}}
         <div class="contact-form-panel">
             <form id="contact-form" method="post" action="{{ route('contact.store') }}" data-contact-form novalidate class="contact-form" data-reveal style="--d:1">
                 @csrf
@@ -93,9 +100,9 @@
                     <fieldset class="contact-form-wide">
                         <legend class="field-label">{{ __('contact.form.package') }}</legend>
                         <div class="choice-group">
-                            @foreach ($packages + ['unsure' => __('contact.form.package_unsure')] as $value => $label)
+                            @foreach ($interests as $value => $label)
                                 <label class="choice">
-                                    <input type="radio" name="package" value="{{ $value }}" class="choice-input" @checked($value === old('package', 'unsure'))>
+                                    <input type="radio" name="package" value="{{ $value }}" class="choice-input" @checked($value === old('package', $selectedPackage))>
                                     <span class="choice-pill">{{ $label }}</span>
                                 </label>
                             @endforeach
@@ -103,12 +110,19 @@
                     </fieldset>
 
                     <div class="form-group contact-form-wide">
+                        <label for="budget" class="field-label">{{ __('contact.form.budget') }} <span class="field-optional">({{ __('contact.form.optional') }})</span></label>
+                        <input id="budget" name="budget" type="text" value="{{ old('budget') }}" maxlength="100" class="field">
+                    </div>
+
+                    <div class="form-group contact-form-wide">
                         <label for="message" class="field-label">{{ __('contact.form.message') }}</label>
-                        <textarea id="message" name="message" rows="5" required data-validate class="field resize-y" aria-describedby="message-hint message-error" @error('message') aria-invalid="true" @enderror>{{ old('message') }}</textarea>
+                        <textarea id="message" name="message" rows="5" required data-validate class="field resize-y" aria-describedby="message-hint message-error" @error('message') aria-invalid="true" @enderror>{{ old('message', $prefill) }}</textarea>
                         <p id="message-hint" class="field-hint">{{ __('contact.form.message_hint') }}</p>
                         <p id="message-error" @class(['field-error', 'hidden' => ! $errors->has('message')])>{{ $errors->first('message') ?: __('contact.form.errors.message') }}</p>
                     </div>
                 </div>
+
+                <p class="contact-form-consent">{{ __('contact.form.consent') }}</p>
 
                 <button type="submit" data-form-submit class="contact-form-submit">
                     {{ __('contact.form.submit') }}

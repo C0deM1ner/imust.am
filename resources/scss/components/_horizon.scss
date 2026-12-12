@@ -1,0 +1,64 @@
+@layer components {
+    // ─── Horizon: a glowing planet edge (home hero and closing call to action) ───────
+
+    // Holds the circle, whose top edge peeks up from the stage's top. The section clips the rest;
+    // the stage fades the circle's lower part into the page, edge to edge.
+    .horizon-stage {
+        @apply relative;
+
+        &::after {
+            @apply pointer-events-none absolute bottom-0 left-1/2 h-3/5 w-screen -translate-x-1/2 bg-gradient-to-t from-ink to-transparent content-[''];
+        }
+    }
+
+    // A huge circle: a bright rim, a blue band just inside it fading to dark, and a glow above.
+    // components/horizon.js sets --scroll on the stage (glow and lift while scrolling) and --spot
+    // on the circle (a light on the rim near the pointer, at --spot-x/--spot-y).
+    .horizon {
+        @apply pointer-events-none absolute left-1/2 top-0 aspect-square rounded-full;
+        width: max(900px, 140%);
+        transform: translate(-50%, calc(var(--scroll, 0) * -48px));
+        background: radial-gradient(
+            closest-side,
+            theme('colors.ink') 84%,
+            theme('colors.primaryDark / 45%') 92%,
+            theme('colors.primary') 97.5%,
+            theme('colors.primaryLight') 99.3%,
+            theme('colors.paper') 100%
+        );
+
+        // The glow, on its own layer so its strength can change without repainting the rim.
+        &::before {
+            @apply absolute inset-0 rounded-full content-[''];
+            box-shadow:
+                0 -2px 28px theme('colors.primaryLight / 90%'),
+                0 -32px 160px theme('colors.primary / 65%'),
+                0 -90px 280px theme('colors.primary / 35%');
+            opacity: min(1, calc(.55 + var(--scroll, 0) * .45 + var(--spot, 0) * .35));
+            transition: opacity .4s ease;
+        }
+
+        // The pointer light, masked to the rim band.
+        &::after {
+            @apply absolute inset-0 rounded-full content-[''];
+            background: radial-gradient(
+                280px circle at var(--spot-x, 50%) var(--spot-y, 0),
+                theme('colors.paper'),
+                theme('colors.primaryLight / 60%') 30%,
+                transparent 70%
+            );
+            mask-image: radial-gradient(closest-side, transparent 90%, black 98%, black 100%, transparent 100%);
+            opacity: var(--spot, 0);
+            transition: opacity .3s ease;
+        }
+
+        // A quiet echo of the hero's horizon.
+        &.horizon-faint {
+            opacity: .45;
+
+            &::before {
+                opacity: .6;
+            }
+        }
+    }
+}

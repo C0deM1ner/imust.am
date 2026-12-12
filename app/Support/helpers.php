@@ -83,3 +83,15 @@ if (! function_exists('setting')) {
         return blank($value) ? $default : $value;
     }
 }
+
+if (! function_exists('tel')) {
+    /**
+     * A tel: link target in international format: "033 322362" becomes "+37433322362".
+     */
+    function tel(string $phone): string
+    {
+        $digits = preg_replace('/\D/', '', $phone);
+
+        return '+'.(str_starts_with($digits, '0') ? '374'.substr($digits, 1) : $digits);
+    }
+}

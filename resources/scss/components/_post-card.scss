@@ -1,0 +1,60 @@
+@layer components {
+    // Post cards shared by the blog, blog posts and home (views/blog/partials/card.blade.php).
+
+    // Category · date · reading time.
+    .post-meta {
+        @apply flex flex-wrap items-center gap-x-8 gap-y-4 text-ps text-muted;
+
+        &-category {
+            @apply font-semibold text-primary;
+        }
+    }
+
+    .post-grid {
+        @apply grid gap-20 md:grid-cols-2 md:gap-24 lg:grid-cols-3;
+    }
+
+    .post-card {
+        @apply flex h-full flex-col overflow-hidden rounded-[24px] border border-white/10 bg-surface transition-colors hover:border-white/25;
+
+        &-media {
+            @apply relative aspect-video overflow-hidden bg-surfaceRaised;
+        }
+
+        &-img {
+            @apply h-full w-full object-cover transition duration-700 ease-out;
+        }
+
+        &-body {
+            @apply flex flex-1 flex-col p-24 md:p-28;
+        }
+
+        &-title {
+            @apply mt-12 text-[22px] font-bold leading-snug tracking-tight transition-colors md:text-[24px];
+        }
+
+        &-excerpt {
+            @apply mt-10 text-p text-muted;
+        }
+
+        &-more {
+            @apply mt-auto inline-flex items-center gap-8 pt-24 text-ps font-semibold text-paper;
+
+            i {
+                @apply transition-transform duration-300;
+            }
+        }
+
+        &:hover &-img {
+            @apply scale-[1.04];
+        }
+
+        &:hover &-title {
+            @apply text-primaryLight;
+        }
+
+        &:hover &-more i {
+            @apply translate-x-4;
+        }
+    }
+}

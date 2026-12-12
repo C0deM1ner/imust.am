@@ -11,7 +11,9 @@ Route::localize(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/services', [PageController::class, 'services'])->name('services');
-    Route::get('/expansion', [PageController::class, 'expansion'])->name('expansion');
+    Route::get('/services/{tag:slug}', [PageController::class, 'service'])->name('services.show');
+    // The former studio page; its production services now live in the catalogue.
+    Route::get('/expansion', fn () => redirect()->route('services.show', 'photo-video-production', 301));
     Route::get('/contact', [PageController::class, 'contact'])->name('contact');
     Route::post('/contact', [ContactRequestController::class, 'store'])
         ->middleware('throttle:5,1')

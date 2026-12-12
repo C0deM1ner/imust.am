@@ -10,12 +10,9 @@ class BlogController extends Controller
 {
     public function index(): View
     {
-        $posts = Post::newestFirst()->get();
-
         return view('blog.index', [
             'content' => page('blog-page'),
-            'latest' => $posts->shift(),
-            'posts' => $posts,
+            'posts' => Post::newestFirst()->get(),
         ]);
     }
 

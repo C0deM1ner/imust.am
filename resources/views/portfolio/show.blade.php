@@ -18,7 +18,7 @@
                 @endforeach
             </ul>
             <h1 class="project-title" data-reveal style="--d:2">{{ $project->title }}</h1>
-            <p class="project-client" data-reveal style="--d:3">{{ $project->client }} &middot; {{ $project->year }}</p>
+            <p class="project-client" data-reveal style="--d:3">{{ collect([$project->client, $project->year])->filter()->implode(' · ') }}</p>
         </div>
     </section>
 
@@ -27,14 +27,36 @@
         <div class="container project-grid">
             <aside class="project-facts">
                 <dl class="project-facts-list">
-                    <div class="project-fact">
-                        <dt>{{ __('portfolio.client') }}</dt>
-                        <dd>{{ $project->client }}</dd>
-                    </div>
-                    <div class="project-fact">
-                        <dt>{{ __('portfolio.year') }}</dt>
-                        <dd>{{ $project->year }}</dd>
-                    </div>
+                    @if ($project->client)
+                        <div class="project-fact">
+                            <dt>{{ __('portfolio.client') }}</dt>
+                            <dd>{{ $project->client }}</dd>
+                        </div>
+                    @endif
+                    @if ($project->industry)
+                        <div class="project-fact">
+                            <dt>{{ __('portfolio.industry') }}</dt>
+                            <dd>{{ $project->industry }}</dd>
+                        </div>
+                    @endif
+                    @if ($project->year)
+                        <div class="project-fact">
+                            <dt>{{ __('portfolio.year') }}</dt>
+                            <dd>{{ $project->year }}</dd>
+                        </div>
+                    @endif
+                    @if ($project->url)
+                        <div class="project-fact">
+                            <dt>{{ __('portfolio.website') }}</dt>
+                            <dd><a href="{{ $project->url }}" target="_blank" rel="noopener">{{ preg_replace('#^https?://(www\.)?#', '', rtrim($project->url, '/')) }}</a></dd>
+                        </div>
+                    @endif
+                    @if ($team = lines($project->contributors))
+                        <div class="project-fact">
+                            <dt>{{ __('portfolio.team') }}</dt>
+                            <dd>{!! implode('<br>', array_map('e', $team)) !!}</dd>
+                        </div>
+                    @endif
                     <div class="project-fact">
                         <dt>{{ __('portfolio.services') }}</dt>
                         <dd class="project-fact-tags">

@@ -14,11 +14,6 @@
 
         // ─── Overlay variants ───
 
-        &-home {
-            .cinema-media-shade { @apply bg-ink/40; }
-            .cinema-media-gradient { @apply bg-gradient-to-t from-ink via-ink/30 to-ink/60; }
-        }
-
         &-article {
             .cinema-media-shade { @apply bg-ink/45; }
             .cinema-media-gradient { @apply bg-gradient-to-t from-ink via-ink/40 to-ink/60; }
@@ -32,11 +27,6 @@
         &-page {
             .cinema-media-shade { @apply bg-ink/45; }
             .cinema-media-gradient { @apply bg-gradient-to-b from-ink/80 via-ink/20 to-ink; }
-        }
-
-        &-studio {
-            .cinema-media-shade { @apply bg-ink/40; }
-            .cinema-media-gradient { @apply bg-gradient-to-b from-ink/80 via-ink/20 to-ink/80; }
         }
     }
 }

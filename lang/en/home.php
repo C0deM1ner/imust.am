@@ -2,19 +2,18 @@
 
 return [
     'hero' => [
-        'cta_team' => 'Meet the team',
-    ],
-
-    'team' => [
-        'link' => 'About the team',
+        'badge' => '3 models',
     ],
 
     'packages' => [
-        'included' => 'What\'s included:',
         'details' => 'See full details',
     ],
 
+    'blog' => [
+        'all' => 'All articles',
+    ],
+
     'studio' => [
-        'link' => 'Explore the studio',
+        'link' => 'About I MUST Talks',
     ],
 ];

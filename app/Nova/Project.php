@@ -54,6 +54,15 @@ class Project extends Resource
             Text::make('Client', 'client')
                 ->translatable(),
 
+            Text::make('Industry', 'industry')
+                ->translatable()
+                ->hideFromIndex(),
+
+            Text::make('Website', 'url')
+                ->nullable()
+                ->rules('nullable', 'url', 'max:255')
+                ->hideFromIndex(),
+
             Number::make('Year', 'year')
                 ->min(2000)
                 ->max(2100)
@@ -83,7 +92,12 @@ class Project extends Resource
                         ->help('One item per line.'),
 
                     Textarea::make('The Result', 'result')
-                        ->translatable(),
+                        ->translatable()
+                        ->help('Only verified results.'),
+
+                    Textarea::make('Team', 'contributors')
+                        ->translatable()
+                        ->help('Who worked on the project, one person per line, for example "Norik, development".'),
 
                     FileManager::make('Gallery', 'gallery')
                         ->multiple()

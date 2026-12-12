@@ -19,14 +19,11 @@ class AboutPage extends Template
     protected $jsonAttributes = [
         'hero_image',
         'structure_roles',
-        'founders',
         'network_people',
         'meta_image',
     ];
 
     /**
-     * Get the fields displayed by the resource.
-     *
      * @throws Exception
      */
     public function fields(NovaRequest $request): array
@@ -51,17 +48,18 @@ class AboutPage extends Template
                     Text::make('Image Description', 'hero_image_alt')
                         ->translatable(),
 
-                    Text::make('Equation Hint', 'equation_hint')
+                    Textarea::make('Equation Terms', 'equation_terms')
                         ->translatable()
-                        ->help('Shown under "Marketing + Development + Video = I MUST". The terms come from the founders.'),
+                        ->help('One word per line, shown as "Strategy + Technology + Content = I MUST".'),
                 ]),
 
-                Tab::make('TEAM STRUCTURE', [
+                Tab::make('APPROACH', [
                     Text::make('Title', 'structure_title')
                         ->translatable(),
 
-                    Textarea::make('Lead', 'structure_lead')
-                        ->translatable(),
+                    Textarea::make('Text', 'structure_lead')
+                        ->translatable()
+                        ->help('One paragraph per line.'),
 
                     Flexible::make('Roles', 'structure_roles')
                         ->addLayout('Role', 'role', [
@@ -77,42 +75,27 @@ class AboutPage extends Template
                         ->button('Add Role'),
                 ]),
 
-                Tab::make('FOUNDERS', [
+                Tab::make('WHY I MUST', [
+                    Text::make('Title', 'why_title')
+                        ->translatable(),
+
+                    Textarea::make('Text', 'why_text')
+                        ->translatable(),
+                ]),
+
+                Tab::make('TEAM', [
                     Text::make('Eyebrow', 'founders_eyebrow')
                         ->translatable(),
 
                     Text::make('Title', 'founders_title')
                         ->translatable(),
 
-                    Flexible::make('Founders', 'founders')
-                        ->addLayout('Founder', 'founder', [
-                            Text::make('Discipline', 'discipline')
-                                ->translatable()
-                                ->rules('required')
-                                ->help('Also used in the hero equation.'),
-
-                            Text::make('Name', 'name')
-                                ->translatable()
-                                ->rules('required'),
-
-                            Text::make('Position', 'position')
-                                ->translatable(),
-
-                            Textarea::make('Bio', 'bio')
-                                ->translatable(),
-
-                            FileManager::make('Photo', 'photo')
-                                ->nullable(),
-
-                            Text::make('Portfolio Link', 'link')
-                                ->nullable(),
-                        ])
-                        ->limit(3)
-                        ->fullWidth()
-                        ->button('Add Founder'),
+                    Textarea::make('Lead', 'founders_lead')
+                        ->translatable()
+                        ->help('The profiles themselves are edited under Team in the menu.'),
                 ]),
 
-                Tab::make('DEVELOPERS AND PARTNERS', [
+                Tab::make('EXTERNAL SPECIALISTS', [
                     Text::make('Title', 'network_title')
                         ->translatable(),
 
@@ -135,7 +118,8 @@ class AboutPage extends Template
                                 ->nullable(),
                         ])
                         ->fullWidth()
-                        ->button('Add Person'),
+                        ->button('Add Person')
+                        ->help('Optional. Leave empty to show only the text.'),
                 ]),
 
                 Tab::make('PROJECTS SECTION', [

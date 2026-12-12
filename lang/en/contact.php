@@ -3,7 +3,6 @@
 return [
     'office' => [
         'title' => 'Office',
-        'city' => 'Avan, Yerevan',
         'email' => 'Email',
         'phone' => 'Phone',
         'map' => 'Open in Google Maps',
@@ -16,10 +15,17 @@ return [
         'email' => 'Email',
         'phone' => 'Phone',
         'optional' => 'Optional',
-        'package' => 'Package',
-        'package_unsure' => 'Not sure yet',
+        'package' => 'What are you interested in',
+        'interest' => [
+            'full' => 'Full-service marketing',
+            'service' => 'An individual service',
+            'unsure' => 'Not sure yet',
+        ],
+        'service_prefill' => 'Service: :service',
+        'budget' => 'Planned budget',
         'message' => 'Message',
         'message_hint' => 'A few lines about your business and what you want to achieve.',
+        'consent' => 'By sending this form, you agree that we use your details only to reply to your request.',
         'submit' => 'Send message',
         'errors' => [
             'name' => 'Enter your name.',

@@ -95,8 +95,12 @@
             @apply sm:col-span-2;
         }
 
+        &-consent {
+            @apply mt-24 text-ps text-muted;
+        }
+
         &-submit {
-            @apply mt-28 flex h-52 w-full items-center justify-center gap-10 rounded-[14px] bg-paper text-p font-semibold text-ink transition-colors hover:bg-white active:scale-[0.99];
+            @apply mt-16 flex h-52 w-full items-center justify-center gap-10 rounded-[14px] bg-paper text-p font-semibold text-ink transition-colors hover:bg-white active:scale-[0.99];
         }
 
         &-status {

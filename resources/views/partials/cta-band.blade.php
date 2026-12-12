@@ -1,4 +1,4 @@
-{{-- Closing call to action shared by the inner pages. Expects $title and optional $lead. --}}
+{{-- Closing call to action shared by the inner pages. Expects $title; $lead, $cta (button label) and $url are optional. --}}
 <section class="cta-band">
     <div class="container">
         <div class="cta-band-panel" data-reveal>
@@ -10,8 +10,8 @@
                     @endisset
                 </div>
                 <div class="cta-band-action">
-                    <a href="{{ route('contact') }}" class="btn btn-dark">
-                        {{ __('common.cta_contact') }}
+                    <a href="{{ $url ?? route('contact') }}" class="btn btn-dark">
+                        {{ ($cta ?? null) ?: __('common.cta_discuss') }}
                         <i class="ph ph-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>

@@ -58,10 +58,16 @@ class ContactRequest extends Resource
             Text::make('Phone')
                 ->hideFromIndex(),
 
-            Text::make('Package', fn () => $this->package === null || $this->package === 'unsure'
-                ? 'Not sure yet'
-                : 'I MUST '.(ServicesPage::PACKAGES[$this->package] ?? $this->package))
+            Text::make('Interest', fn () => match ($this->package) {
+                null, 'unsure' => 'Not sure yet',
+                'full' => 'Full-service marketing',
+                'service' => 'Individual service',
+                default => 'I MUST '.(ServicesPage::PACKAGES[$this->package] ?? $this->package),
+            })
                 ->sortable(),
+
+            Text::make('Budget')
+                ->hideFromIndex(),
 
             Textarea::make('Message')
                 ->alwaysShow(),

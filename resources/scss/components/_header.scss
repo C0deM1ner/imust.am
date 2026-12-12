@@ -42,15 +42,10 @@
     // ─── Logo ─────────────────────────────────────────────────────────────────────
 
     .site-logo {
-        @apply flex w-fit items-center gap-10;
+        @apply flex w-fit shrink-0;
 
-        &-mark {
-            @apply grid h-40 w-40 place-items-center rounded-btn-small bg-paper text-ps font-bold text-ink;
-        }
-
-        // Hidden at lg, where the centered nav needs the room.
-        &-text {
-            @apply text-p font-bold tracking-[0.16em] lg:hidden xl:inline;
+        &-img {
+            @apply h-36 w-auto md:h-44;
         }
     }
 

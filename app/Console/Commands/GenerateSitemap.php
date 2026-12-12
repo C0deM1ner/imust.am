@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\Tag;
 use App\Nova\Services\NovaPage\Models\StaticPage;
 use DateTimeInterface;
 use Illuminate\Console\Command;
@@ -21,7 +22,6 @@ class GenerateSitemap extends Command
         'home' => 'home-page',
         'about' => 'about-page',
         'services' => 'services-page',
-        'expansion' => 'studio-page',
         'portfolio.index' => 'portfolio-page',
         'blog.index' => 'blog-page',
         'contact' => 'contact-page',
@@ -48,6 +48,10 @@ class GenerateSitemap extends Command
         Project::query()->where('is_active', true)->orderBy('order')->get()
             ->reject(fn (Project $project) => $project->is_indexable === false)
             ->each(fn (Project $project) => $this->add($sitemap, 'portfolio.show', ['project' => $project], $project->updated_at));
+
+        Tag::query()->where('is_active', true)->orderBy('order')->get()
+            ->filter(fn (Tag $service) => $service->hasPage() && $service->is_indexable !== false)
+            ->each(fn (Tag $service) => $this->add($sitemap, 'services.show', ['tag' => $service], $service->updated_at));
 
         $sitemap->writeToFile(public_path('sitemap.xml'));
 

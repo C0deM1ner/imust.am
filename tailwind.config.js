@@ -34,9 +34,10 @@ module.exports = {
         },
 
         colors: {
-            primary: '#8FABD4',
-            primaryDark: '#6783AC',
-            primaryLight: '#C1DAFF',
+            // Deep blue and blue from the logo; the light tone is a softer blue instead of the logo's cyan, which reads green on ink.
+            primary: '#009CFB',
+            primaryDark: '#0624F8',
+            primaryLight: '#5CC4FF',
             white: '#ffffff',
             whiteAlfa: 'rgba(255,255,255,.5)',
             black: '#000',
@@ -54,7 +55,7 @@ module.exports = {
             surface: '#15181E',
             surfaceRaised: '#1C2027',
             line: '#272B33',
-            paper: '#ECEEF2',
+            paper: '#EDF4FE',
             muted: '#9AA1AD',
 
             error: '#FF0000',

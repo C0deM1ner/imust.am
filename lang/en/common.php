@@ -1,27 +1,28 @@
 <?php
 
 return [
-    'meta_title' => 'I MUST Marketing Agency',
-    'meta_description' => 'Marketing, websites and video from one team of experienced specialists in Yerevan.',
+    'meta_title' => 'I MUST | Marketing Agency',
+    'meta_description' => 'Marketing, web development, design, advertising and video production from one team in Yerevan.',
 
     'nav' => [
         'home' => 'Home',
         'about' => 'About',
         'services' => 'Services',
         'portfolio' => 'Portfolio',
-        'expansion' => 'Studio',
         'blog' => 'Blog',
     ],
 
     'cta_contact' => 'Contact us',
-    'cta_services' => 'See packages',
+    'cta_discuss' => 'Discuss your project',
+    'cta_services' => 'Explore our services',
 
     'home_label' => 'I MUST, home page',
     'toggle_menu' => 'Menu',
     'close_menu' => 'Close menu',
     'language' => 'Language',
-    'footer_tagline' => 'A union of experienced specialists in marketing, development and video.',
-    'address' => 'Avan, Yerevan',
+    'footer_tagline' => 'Strategy, technology and content. One team.',
+    'address' => '48 Kuchak District, Avan, Yerevan 0060, Armenia',
+    'city' => 'Yerevan',
     'footer_pages' => 'Pages',
     'footer_office' => 'Office',
     'footer_follow' => 'Follow us',

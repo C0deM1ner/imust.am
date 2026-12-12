@@ -21,6 +21,9 @@
 @use 'components/section';
 @use 'components/photo-card';
 @use 'components/package-card';
+@use 'components/process-steps';
+@use 'components/post-card';
+@use 'components/horizon';
 @use 'components/wordmarks';
 @use 'components/gallery';
 @use 'components/article';
@@ -29,6 +32,5 @@
 @use 'pages/about';
 @use 'pages/services';
 @use 'pages/portfolio';
-@use 'pages/expansion';
 @use 'pages/contact';
 @use 'pages/blog';

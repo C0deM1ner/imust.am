@@ -12,7 +12,7 @@
 @section('content')
     {{-- ─── Hero: full-bleed cover, title and meta at the bottom ─── --}}
     <section class="page-hero blog-post-hero">
-        <x-cinema-media :src="img($post->cover)" />
+        <x-cinema-media :src="img($post->cover)" :alt="$post->cover_alt ?? ''" />
 
         <div class="container blog-post-hero-content">
             <a href="{{ route('blog.index') }}" class="back-link" data-reveal>
@@ -23,6 +23,10 @@
             <h1 class="blog-post-title" data-reveal style="--d:2">{{ $post->title }}</h1>
             <p class="post-meta blog-post-meta" data-reveal style="--d:3">
                 @include('blog.partials.meta', ['post' => $post])
+                @if ($post->author)
+                    <span aria-hidden="true">&middot;</span>
+                    <span>{{ $post->author }}</span>
+                @endif
             </p>
         </div>
     </section>
