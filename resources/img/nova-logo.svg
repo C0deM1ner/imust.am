@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 32" fill="none">
-    <rect width="32" height="32" rx="9" fill="#ECEEF2"/>
-    <text x="16" y="21" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0D0F13">IM</text>
-    <text x="44" y="22" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2.5" fill="currentColor">I MUST</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 16 1390 335"><title>I MUST</title><defs>
+ <linearGradient id="nova-symbol" gradientUnits="userSpaceOnUse" x1="165" y1="105" x2="-13" y2="267"><stop offset="0" stop-color="#00e8fc"/><stop offset="0.42" stop-color="#009cfb"/><stop offset="1" stop-color="#0624f8"/></linearGradient>
+</defs>
+<g id="symbol-paths" fill="url(#nova-symbol)">
+ <path d="M33.5 70 L154.5 29.5 V89.5 L33.5 167 Z"/>
+ <path d="M33.5 190 L154.5 112 V269 L33.5 337.5 Z"/>
+</g>
+<g id="MUST" fill="currentColor">
+ <path id="M" d="M213.5 71.5 H261.5 L378 159.5 L494.5 71.5 H542.5 V308.5 H485.5 V149 L378 230.5 L271 149 V308.5 H213.5 Z"/>
+ <path id="U" d="M569 71.5 H626 V211 C626 244.5 654 265.5 701 265.5 C747 265.5 776.5 243.5 776.5 211 V71.5 H833 V212 C833 278 784 315 701 315 C618 315 569 278 569 212 Z"/>
+ <path id="ST" d="M939 70.5 H1397 V119 H1277.5 V308.5 H1220 V119 H942 C923 119 913 126 913 138 C913 150 925 155 947 159 L1060 180.5 C1111 190 1139.5 214.5 1139.5 247 C1139.5 286 1107 308.5 1052 308.5 H849.5 V259.5 H1044 C1064 259.5 1075 254 1075 244.5 C1075 234 1064 228 1045 224.5 L926 202.5 C879 194 850.5 173 850.5 139 C850.5 99.5 882 70.5 939 70.5 Z"/>
+</g>
 </svg>
