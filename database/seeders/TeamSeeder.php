@@ -3,14 +3,17 @@
 namespace Database\Seeders;
 
 use App\Models\TeamMember;
+use Database\Seeders\Concerns\CopiesSeedImages;
 use Illuminate\Database\Seeder;
 
 /**
  * Seeds the team profiles in hy, ru and en, co-founders first. Profiles are matched by their English name,
- * so edits made in Nova are never overwritten. Photos and missing surnames are added in Nova.
+ * so edits made in Nova are never overwritten. Members without a photo start hidden; add one in Nova and switch them on.
  */
 class TeamSeeder extends Seeder
 {
+    use CopiesSeedImages;
+
     public function run(): void
     {
         foreach ($this->members() as $order => $member) {
@@ -18,7 +21,7 @@ class TeamSeeder extends Seeder
                 continue;
             }
 
-            TeamMember::create($member + ['order' => $order + 1]);
+            TeamMember::create($member + ['order' => $order + 1, 'is_active' => isset($member['photo'])]);
         }
     }
 
@@ -27,6 +30,7 @@ class TeamSeeder extends Seeder
         return [
             [
                 'name' => ['hy' => 'Սամվել Շահնազարյան', 'ru' => 'Самвел Шахназарян', 'en' => 'Samvel Shahnazaryan'],
+                'photo' => $this->image('team/samvel-shahnazaryan.webp', 'team'),
                 'headline' => ['hy' => 'Համահիմնադիր, ռազմավարության ղեկավար | Մարքեթինգ, PR և տվյալների լրագրություն', 'ru' => 'Сооснователь, руководитель по стратегии | Маркетинг, PR и журналистика данных', 'en' => 'Co-Founder & Head of Strategy | Marketing, PR & Data Journalism'],
                 'bio' => [
                     'hy' => 'Մարքեթինգի, հանրային կապերի և լրագրության մասնագետ՝ ռազմավարական պլանավորման, թվային հաղորդակցության, բովանդակության և հետազոտական աշխատանքի փորձով։ I MUST-ում պատասխանատու է ռազմավարական ուղղության, հաճախորդների կարիքների ուսումնասիրության և նախագծերի հաղորդակցական լուծումների մշակման համար։',
@@ -36,6 +40,7 @@ class TeamSeeder extends Seeder
             ],
             [
                 'name' => ['hy' => 'Միքայել Ափոյան', 'ru' => 'Микаел Апоян', 'en' => 'Mikael Apoyan'],
+                'photo' => $this->image('team/mikael-apoyan.webp', 'team'),
                 'headline' => ['hy' => 'Համահիմնադիր, մարքեթինգային ստրատեգ | Շուկայի հետազոտություն և բրենդի զարգացում', 'ru' => 'Сооснователь, маркетинговый стратег | Исследование рынка и развитие брендов', 'en' => 'Co-Founder & Marketing Strategist | Market Research & Brand Development'],
                 'bio' => [
                     'hy' => "I MUST մարքեթինգային գործակալության համահիմնադիր և մարքեթինգային ռազմավարության մասնագետ։ Զբաղվում է շուկայի և մրցակցային միջավայրի ուսումնասիրությամբ, բրենդների դիրքավորմամբ, առաջխաղացման ռազմավարությունների մշակմամբ և իրականացմամբ։\nՈւնի սպառողական ապրանքների շուկայում և խոշոր կազմակերպությունների հետ աշխատանքի փորձ, այդ թվում՝ Yerevan Chocolate Company-ի, Sovrano-ի և Roshen ապրանքանիշի նախագծերում։",
@@ -53,7 +58,8 @@ class TeamSeeder extends Seeder
                 ],
             ],
             [
-                'name' => ['hy' => 'Նորիկ', 'ru' => 'Норик', 'en' => 'Norik'],
+                'name' => ['hy' => 'Նորայր', 'ru' => 'Норайр', 'en' => 'Norayr'],
+                'photo' => $this->image('team/norayr.webp', 'team'),
                 'headline' => ['hy' => 'Full-stack ծրագրավորող | Laravel և Nova', 'ru' => 'Full-stack разработчик | Laravel и Nova', 'en' => 'Full-Stack Developer | Laravel & Nova'],
                 'bio' => [
                     'hy' => 'Ստեղծում է կայքեր և անհատական կառավարման համակարգեր՝ առանձնահատուկ ուշադրություն դարձնելով հաճախորդի ինքնուրույն բովանդակային կառավարման հնարավորություններին։',
@@ -80,7 +86,8 @@ class TeamSeeder extends Seeder
                 ],
             ],
             [
-                'name' => ['hy' => 'Էլեն', 'ru' => 'Элен', 'en' => 'Elen'],
+                'name' => ['hy' => 'Էլեն Ափոյան', 'ru' => 'Элен Апоян', 'en' => 'Elen Apoyan'],
+                'photo' => $this->image('team/elen.webp', 'team'),
                 'headline' => ['hy' => 'Բրենդ և գրաֆիկական դիզայներ', 'ru' => 'Бренд-дизайнер и графический дизайнер', 'en' => 'Brand & Graphic Designer'],
                 'bio' => [
                     'hy' => 'Մշակում է լոգոներ, բրենդների վիզուալ ինքնություն, սոցիալական մեդիայի դիզայններ և թվային գրաֆիկական նյութեր։',
