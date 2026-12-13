@@ -13,20 +13,20 @@
         <x-cinema-media :src="img($content->hero_image)" :alt="$content->hero_image_alt" />
 
         <div class="container about-hero-content">
-            <p class="eyebrow" data-reveal>{{ $content->hero_eyebrow }}</p>
-            <h1 class="hero-title max-w-5xl" data-reveal style="--d:1">
+            <p class="eyebrow hero-enter">{{ $content->hero_eyebrow }}</p>
+            <h1 class="hero-title max-w-5xl hero-enter" style="--d:1">
                 {{ $content->hero_title }}
             </h1>
-            <p class="hero-lead" data-reveal style="--d:2">{{ $content->hero_lead }}</p>
+            <p class="hero-lead hero-enter" style="--d:2">{{ $content->hero_lead }}</p>
 
             @if ($terms)
                 <div class="about-equation">
                     <p class="about-equation-line">
                         @foreach ($terms as $term)
-                            <a href="#team" class="about-equation-term" data-reveal style="--d:{{ 3 + $loop->index }}">{{ $term }}</a>
+                            <a href="#team" class="about-equation-term hero-enter" style="--d:{{ 3 + $loop->index }}">{{ $term }}</a>
                             <span class="text-primary" aria-hidden="true">{{ $loop->last ? '=' : '+' }}</span>
                         @endforeach
-                        <span class="about-equation-result" data-reveal style="--d:6">I&nbsp;MUST</span>
+                        <span class="about-equation-result hero-enter" style="--d:6">I&nbsp;MUST</span>
                     </p>
                 </div>
             @endif

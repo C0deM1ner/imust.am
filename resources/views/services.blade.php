@@ -9,15 +9,15 @@
 
         <div class="container page-hero-top">
             <div class="max-w-5xl">
-                <p class="eyebrow" data-reveal>{{ $content->hero_eyebrow }}</p>
-                <h1 class="hero-title" data-reveal style="--d:1">{{ $content->hero_title }}</h1>
-                <p class="hero-lead hero-lead-narrow" data-reveal style="--d:2">{{ $content->hero_lead }}</p>
+                <p class="eyebrow hero-enter">{{ $content->hero_eyebrow }}</p>
+                <h1 class="hero-title hero-enter" style="--d:1">{{ $content->hero_title }}</h1>
+                <p class="hero-lead hero-lead-narrow hero-enter" style="--d:2">{{ $content->hero_lead }}</p>
             </div>
         </div>
 
         <nav class="tier-words" aria-label="{{ $content->packages_title }}">
             @foreach (App\Nova\Templates\ServicesPage::PACKAGES as $key => $package)
-                <a href="#{{ $key }}" data-reveal style="--d:{{ 3 + $loop->index }}">
+                <a class="hero-enter" href="#{{ $key }}" style="--d:{{ 3 + $loop->index }}">
                     <span class="sr-only">I MUST </span>{{ $package }}
                 </a>
             @endforeach

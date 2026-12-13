@@ -6,19 +6,19 @@
     {{-- ─── Hero: centered message over a glowing horizon ─── --}}
     <section class="home-hero">
         <div class="container home-hero-content">
-            <a href="{{ route('services') }}" class="home-hero-badge" data-reveal>
+            <a href="{{ route('services') }}" class="home-hero-badge hero-enter">
                 <span class="home-hero-badge-chip">{{ __('home.hero.badge') }}</span>
                 <span>{{ implode(' · ', App\Nova\Templates\ServicesPage::PACKAGES) }}</span>
                 <i class="ph ph-caret-right" aria-hidden="true"></i>
             </a>
 
-            <h1 class="hero-title home-hero-title" data-reveal style="--d:1">{{ $content->hero_subtitle }}</h1>
+            <h1 class="hero-title home-hero-title hero-enter" style="--d:1">{{ $content->hero_subtitle }}</h1>
 
             @if ($content->hero_lead)
-                <p class="hero-lead home-hero-lead" data-reveal style="--d:2">{{ $content->hero_lead }}</p>
+                <p class="hero-lead home-hero-lead hero-enter" style="--d:2">{{ $content->hero_lead }}</p>
             @endif
 
-            <div class="home-hero-actions" data-reveal style="--d:3">
+            <div class="home-hero-actions hero-enter" style="--d:3">
                 <a href="{{ route('services') }}" class="btn btn-glass">{{ __('common.cta_services') }}</a>
                 <a href="{{ route('contact') }}" class="btn btn-primary">
                     {{ __('common.cta_discuss') }}
@@ -27,7 +27,7 @@
             </div>
         </div>
 
-        <div class="container horizon-stage home-hero-stage" data-reveal data-horizon style="--d:4">
+        <div class="container horizon-stage home-hero-stage hero-enter" data-horizon style="--d:4">
             <div class="horizon" data-horizon-arc aria-hidden="true"></div>
         </div>
     </section>

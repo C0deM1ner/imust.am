@@ -17,12 +17,12 @@
         <div class="contact-office">
             <x-cinema-media :src="img($content->office_image)" :alt="$content->office_image_alt" variant="office" width="765" height="1024" />
 
-            <h1 class="contact-title" data-reveal>
+            <h1 class="contact-title hero-enter">
                 {{ $content->hero_title }}
             </h1>
-            <p class="contact-lead" data-reveal style="--d:1">{{ $content->hero_lead }}</p>
+            <p class="contact-lead hero-enter" style="--d:1">{{ $content->hero_lead }}</p>
 
-            <div class="glass-pill contact-card" data-reveal style="--d:2">
+            <div class="glass-pill contact-card hero-enter" style="--d:2">
                 <div class="contact-card-grid">
                     <div>
                         <p class="contact-card-label">{{ __('contact.office.title') }}</p>
@@ -64,7 +64,7 @@
 
         {{-- Form panel. contactForm.js sends it with fetch; without JS it posts normally. --}}
         <div class="contact-form-panel">
-            <form id="contact-form" method="post" action="{{ route('contact.store') }}" data-contact-form novalidate class="contact-form" data-reveal style="--d:1">
+            <form id="contact-form" method="post" action="{{ route('contact.store') }}" data-contact-form novalidate class="contact-form hero-enter" style="--d:1">
                 @csrf
                 <h2 class="contact-form-title">{{ __('contact.form.title') }}</h2>
 

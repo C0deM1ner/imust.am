@@ -8,17 +8,17 @@
         <x-cinema-media :src="img($project->cover)" />
 
         <div class="container project-hero-content">
-            <a href="{{ route('portfolio.index') }}" class="back-link" data-reveal>
+            <a href="{{ route('portfolio.index') }}" class="back-link hero-enter">
                 <i class="ph ph-arrow-left" aria-hidden="true"></i>
                 {{ __('portfolio.back') }}
             </a>
-            <ul class="project-hero-tags" data-reveal style="--d:1">
+            <ul class="project-hero-tags hero-enter" style="--d:1">
                 @foreach ($project->tags as $tag)
                     <li class="glass-pill tag-pill">{{ $tag->name }}</li>
                 @endforeach
             </ul>
-            <h1 class="project-title" data-reveal style="--d:2">{{ $project->title }}</h1>
-            <p class="project-client" data-reveal style="--d:3">{{ collect([$project->client, $project->year])->filter()->implode(' · ') }}</p>
+            <h1 class="project-title hero-enter" style="--d:2">{{ $project->title }}</h1>
+            <p class="project-client hero-enter" style="--d:3">{{ collect([$project->client, $project->year])->filter()->implode(' · ') }}</p>
         </div>
     </section>
 
