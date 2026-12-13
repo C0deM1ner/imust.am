@@ -195,4 +195,17 @@ return [
 
     'upload_replace_existing' => (bool) env('NOVA_FILE_MANAGER_UPLOAD_REPLACE_EXISTING', false),
 
+    'image_conversion' => [
+        'enabled' => (bool) env('NOVA_FILE_MANAGER_IMAGE_CONVERSION_ENABLED', true),
+        'format' => env('NOVA_FILE_MANAGER_IMAGE_CONVERSION_FORMAT', 'webp'),
+        'quality' => (int) env('NOVA_FILE_MANAGER_IMAGE_CONVERSION_QUALITY', 90),
+        'max_width' => (int) env('NOVA_FILE_MANAGER_IMAGE_CONVERSION_MAX_WIDTH', 2560),
+        'max_height' => (int) env('NOVA_FILE_MANAGER_IMAGE_CONVERSION_MAX_HEIGHT', 2560),
+        'mime_types' => [
+            'image/jpeg',
+            'image/png',
+            'image/bmp',
+        ],
+    ],
+
 ];
