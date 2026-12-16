@@ -32,20 +32,27 @@ class GenerateSitemap extends Command
         $sitemap = Sitemap::create();
         $pages = StaticPage::query()->whereIn('name', self::PAGES)->get()->keyBy('name');
 
+        // Explicit is_active: when this runs from a Nova save, the models booted without IsActiveTrait's scope.
+        $projects = Project::query()->where('is_active', true)->orderBy('order')->get();
+
         foreach (self::PAGES as $route => $name) {
             $page = $pages->get($name);
+
+            // An empty portfolio is thin content; saving the first project regenerates the sitemap.
+            if ($route === 'portfolio.index' && $projects->isEmpty()) {
+                continue;
+            }
 
             if ($page?->is_indexable !== false) {
                 $this->add($sitemap, $route, [], $page?->updated_at);
             }
         }
 
-        // Explicit is_active: when this runs from a Nova save, the models booted without IsActiveTrait's scope.
         Post::query()->where('is_active', true)->newestFirst()->get()
             ->reject(fn (Post $post) => $post->is_indexable === false)
             ->each(fn (Post $post) => $this->add($sitemap, 'blog.show', ['post' => $post], $post->updated_at));
 
-        Project::query()->where('is_active', true)->orderBy('order')->get()
+        $projects
             ->reject(fn (Project $project) => $project->is_indexable === false)
             ->each(fn (Project $project) => $this->add($sitemap, 'portfolio.show', ['project' => $project], $project->updated_at));
 
